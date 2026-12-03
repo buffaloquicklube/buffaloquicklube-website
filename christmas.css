@@ -1,6 +1,6 @@
 .bql-christmas { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; contain: layout paint; }
 .bql-christmas * { pointer-events: none; box-sizing: border-box; }
-.bql-christmas-flight { position: absolute; left: 0; top: 38vh; width: clamp(680px, 85vw, 1080px); transform-origin: 50% 50%; animation: bql-christmas-cross 18s linear forwards; will-change: transform; }
+.bql-christmas-flight { position: absolute; left: 0; top: 38vh; width: clamp(680px, 85vw, 1080px); transform-origin: 50% 50%; animation: bql-christmas-cross 18s linear -5s forwards; will-change: transform; }
 .bql-christmas svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 5px 5px #17111e80); }
 .bql-flight-bob { animation: bql-christmas-bob 1.5s ease-in-out infinite alternate; }
 .bql-christmas-banner { transform-origin: 270px 146px; animation: bql-banner-wave 1.2s ease-in-out infinite alternate; }

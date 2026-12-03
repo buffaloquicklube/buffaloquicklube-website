@@ -12,9 +12,10 @@
     sessionStorage.setItem(key, '1');
   } catch (_) { return; }
   var pending = 2;
-  ['images/santa-movie-v2.png', 'images/reindeer-trot-v4.png'].forEach(function (src) {
+  ['images/santa-movie-fast-v5.png', 'images/reindeer-trot-fast-v5.png'].forEach(function (src) {
     var asset = new Image();
     asset.onload = function () { if (--pending === 0) play(); };
+    asset.fetchPriority = 'high';
     asset.src = src;
   });
   function play() {
@@ -42,12 +43,12 @@
         <text x="148" y="135" text-anchor="middle" dominant-baseline="central" fill="#fff5e9" font-family="Georgia,serif" font-size="23" font-weight="bold" letter-spacing=".2">Merry Christmas!</text>
       </g>
       <path d="m267 141 30-7" fill="none" stroke="#c8b9d4" stroke-width="1.5"/>
-      <image class="bql-santa-movie" href="images/santa-movie-v2.png" x="282" y="-8" width="230" height="200" preserveAspectRatio="xMidYMid meet"/>
+      <image class="bql-santa-movie" href="images/santa-movie-fast-v5.png" x="282" y="-8" width="230" height="200" preserveAspectRatio="xMidYMid meet"/>
       <path d="M448 87Q470 100 512 111" fill="none" stroke="#a186b4" stroke-width="2"/>
       <g class="bql-movie-reindeer">
         <g transform="translate(475 -30) scale(.524239)">
           <g clip-path="url(#bql-trot-frame)">
-            <image class="bql-reindeer-trot" href="images/reindeer-trot-v4.png" width="887" height="1774"/>
+            <image class="bql-reindeer-trot" href="images/reindeer-trot-fast-v5.png" width="887" height="1774"/>
           </g>
         </g>
         <path class="bql-rudolph-beam" d="M923 56 1080 0v125z" fill="url(#bql-beam)"/>
@@ -75,6 +76,6 @@
   window.addEventListener('pagehide', remove);
   window.addEventListener('pageshow', onShow);
   document.addEventListener('visibilitychange', onShow);
-  timer = setTimeout(remove, Math.min(18500, end - Date.now()));
+  timer = setTimeout(remove, Math.min(13500, end - Date.now()));
   }
 }());
