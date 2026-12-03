@@ -1,58 +1,103 @@
 .bql-christmas { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; contain: layout paint; }
 .bql-christmas * { pointer-events: none; box-sizing: border-box; }
 .bql-christmas-flight { position: absolute; left: 0; top: 38vh; width: clamp(680px, 85vw, 1080px); transform-origin: 50% 50%; animation: bql-christmas-cross 18s linear forwards; will-change: transform; }
-.bql-christmas svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 3px 2px #17111e); }
+.bql-christmas svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 5px 5px #17111e80); }
 .bql-flight-bob { animation: bql-christmas-bob 1.5s ease-in-out infinite alternate; }
 .bql-christmas-banner { transform-origin: 270px 146px; animation: bql-banner-wave 1.2s ease-in-out infinite alternate; }
 .bql-deer-back,.bql-deer-front { transform-box: view-box; transform-origin: 70px 137px; animation: bql-christmas-gallop .55s ease-in-out infinite alternate; }
 .bql-deer-back { animation-delay: -.55s; }
 .bql-nose-halo,.bql-rudolph-beam { animation: bql-nose-light 1.8s ease-in-out infinite alternate; }
+.bql-movie-reindeer { animation: bql-reindeer-flight .85s ease-in-out infinite alternate; }
+.bql-reindeer-trot { animation: bql-reindeer-trot .64s steps(4, end) infinite; }
+/* Four registered poses alternate the legs while the flight follows its S curve. */
+@keyframes bql-reindeer-trot { from { transform: translateY(0); } to { transform: translateY(-1774px); } }
+@keyframes bql-reindeer-flight { from { transform: translateY(1px); } to { transform: translateY(-2px); } }
 /* A broad S curve with banking and perspective as the team approaches and recedes. */
 @keyframes bql-christmas-cross {
-  0% { transform: translate(calc(0.000vw - 100.000%), 0.000vh) rotate(-14.00deg) scale(0.640); }
-  2.5% { transform: translate(calc(2.500vw - 97.500%), -3.442vh) rotate(-13.83deg) scale(0.668); }
-  5% { transform: translate(calc(5.000vw - 95.000%), -6.798vh) rotate(-13.31deg) scale(0.696); }
-  7.5% { transform: translate(calc(7.500vw - 92.500%), -9.988vh) rotate(-12.47deg) scale(0.724); }
-  10% { transform: translate(calc(10.000vw - 90.000%), -12.931vh) rotate(-11.33deg) scale(0.751); }
-  12.5% { transform: translate(calc(12.500vw - 87.500%), -15.556vh) rotate(-9.90deg) scale(0.778); }
-  15% { transform: translate(calc(15.000vw - 85.000%), -17.798vh) rotate(-8.23deg) scale(0.803); }
-  17.5% { transform: translate(calc(17.500vw - 82.500%), -19.602vh) rotate(-6.36deg) scale(0.828); }
-  20% { transform: translate(calc(20.000vw - 80.000%), -20.923vh) rotate(-4.33deg) scale(0.852); }
-  22.5% { transform: translate(calc(22.500vw - 77.500%), -21.729vh) rotate(-2.19deg) scale(0.874); }
-  25% { transform: translate(calc(25.000vw - 75.000%), -22.000vh) rotate(-0.00deg) scale(0.895); }
-  27.500000000000004% { transform: translate(calc(27.500vw - 72.500%), -21.729vh) rotate(2.19deg) scale(0.914); }
-  30% { transform: translate(calc(30.000vw - 70.000%), -20.923vh) rotate(4.33deg) scale(0.931); }
-  32.5% { transform: translate(calc(32.500vw - 67.500%), -19.602vh) rotate(6.36deg) scale(0.947); }
-  35% { transform: translate(calc(35.000vw - 65.000%), -17.798vh) rotate(8.23deg) scale(0.961); }
-  37.5% { transform: translate(calc(37.500vw - 62.500%), -15.556vh) rotate(9.90deg) scale(0.973); }
-  40% { transform: translate(calc(40.000vw - 60.000%), -12.931vh) rotate(11.33deg) scale(0.982); }
-  42.5% { transform: translate(calc(42.500vw - 57.500%), -9.988vh) rotate(12.47deg) scale(0.990); }
-  45% { transform: translate(calc(45.000vw - 55.000%), -6.798vh) rotate(13.31deg) scale(0.996); }
-  47.5% { transform: translate(calc(47.500vw - 52.500%), -3.442vh) rotate(13.83deg) scale(0.999); }
-  50% { transform: translate(calc(50.000vw - 50.000%), -0.000vh) rotate(14.00deg) scale(1.000); }
-  52.5% { transform: translate(calc(52.500vw - 47.500%), 3.442vh) rotate(13.83deg) scale(0.999); }
-  55.00000000000001% { transform: translate(calc(55.000vw - 45.000%), 6.798vh) rotate(13.31deg) scale(0.996); }
-  57.49999999999999% { transform: translate(calc(57.500vw - 42.500%), 9.988vh) rotate(12.47deg) scale(0.990); }
-  60% { transform: translate(calc(60.000vw - 40.000%), 12.931vh) rotate(11.33deg) scale(0.982); }
-  62.5% { transform: translate(calc(62.500vw - 37.500%), 15.556vh) rotate(9.90deg) scale(0.973); }
-  65% { transform: translate(calc(65.000vw - 35.000%), 17.798vh) rotate(8.23deg) scale(0.961); }
-  67.5% { transform: translate(calc(67.500vw - 32.500%), 19.602vh) rotate(6.36deg) scale(0.947); }
-  70% { transform: translate(calc(70.000vw - 30.000%), 20.923vh) rotate(4.33deg) scale(0.931); }
-  72.5% { transform: translate(calc(72.500vw - 27.500%), 21.729vh) rotate(2.19deg) scale(0.914); }
-  75% { transform: translate(calc(75.000vw - 25.000%), 22.000vh) rotate(0.00deg) scale(0.895); }
-  77.5% { transform: translate(calc(77.500vw - 22.500%), 21.729vh) rotate(-2.19deg) scale(0.874); }
-  80% { transform: translate(calc(80.000vw - 20.000%), 20.923vh) rotate(-4.33deg) scale(0.852); }
-  82.5% { transform: translate(calc(82.500vw - 17.500%), 19.602vh) rotate(-6.36deg) scale(0.828); }
-  85% { transform: translate(calc(85.000vw - 15.000%), 17.798vh) rotate(-8.23deg) scale(0.803); }
-  87.5% { transform: translate(calc(87.500vw - 12.500%), 15.556vh) rotate(-9.90deg) scale(0.778); }
-  90% { transform: translate(calc(90.000vw - 10.000%), 12.931vh) rotate(-11.33deg) scale(0.751); }
-  92.5% { transform: translate(calc(92.500vw - 7.500%), 9.988vh) rotate(-12.47deg) scale(0.724); }
-  95% { transform: translate(calc(95.000vw - 5.000%), 6.798vh) rotate(-13.31deg) scale(0.696); }
-  97.5% { transform: translate(calc(97.500vw - 2.500%), 3.442vh) rotate(-13.83deg) scale(0.668); }
-  100% { transform: translate(calc(100.000vw - 0.000%), 0.000vh) rotate(-14.00deg) scale(0.640); }
+  0.00% { transform: translate(calc(0.000vw - 110.000%), 0.000vh) rotate(-23.00deg) scale(0.270); }
+  1.25% { transform: translate(calc(0.641vw - 109.359%), -0.842vh) rotate(-22.98deg) scale(0.279); }
+  2.50% { transform: translate(calc(1.287vw - 108.713%), -1.690vh) rotate(-22.94deg) scale(0.295); }
+  3.75% { transform: translate(calc(1.942vw - 108.058%), -2.546vh) rotate(-22.86deg) scale(0.313); }
+  5.00% { transform: translate(calc(2.611vw - 107.389%), -3.417vh) rotate(-22.74deg) scale(0.335); }
+  6.25% { transform: translate(calc(3.297vw - 106.703%), -4.306vh) rotate(-22.59deg) scale(0.358); }
+  7.50% { transform: translate(calc(4.005vw - 105.995%), -5.216vh) rotate(-22.40deg) scale(0.383); }
+  8.75% { transform: translate(calc(4.740vw - 105.260%), -6.151vh) rotate(-22.16deg) scale(0.410); }
+  10.00% { transform: translate(calc(5.504vw - 104.496%), -7.113vh) rotate(-21.87deg) scale(0.438); }
+  11.25% { transform: translate(calc(6.303vw - 103.697%), -8.103vh) rotate(-21.53deg) scale(0.467); }
+  12.50% { transform: translate(calc(7.139vw - 102.861%), -9.121vh) rotate(-21.12deg) scale(0.497); }
+  13.75% { transform: translate(calc(8.015vw - 101.985%), -10.166vh) rotate(-20.63deg) scale(0.527); }
+  15.00% { transform: translate(calc(8.936vw - 101.064%), -11.237vh) rotate(-20.07deg) scale(0.558); }
+  16.25% { transform: translate(calc(9.903vw - 100.097%), -12.328vh) rotate(-19.42deg) scale(0.589); }
+  17.50% { transform: translate(calc(10.919vw - 99.081%), -13.434vh) rotate(-18.68deg) scale(0.621); }
+  18.75% { transform: translate(calc(11.987vw - 98.013%), -14.548vh) rotate(-17.83deg) scale(0.652); }
+  20.00% { transform: translate(calc(13.108vw - 96.892%), -15.659vh) rotate(-16.86deg) scale(0.683); }
+  21.25% { transform: translate(calc(14.283vw - 95.717%), -16.756vh) rotate(-15.78deg) scale(0.715); }
+  22.50% { transform: translate(calc(15.515vw - 94.485%), -17.824vh) rotate(-14.57deg) scale(0.745); }
+  23.75% { transform: translate(calc(16.804vw - 93.196%), -18.848vh) rotate(-13.23deg) scale(0.776); }
+  25.00% { transform: translate(calc(18.150vw - 91.850%), -19.809vh) rotate(-11.75deg) scale(0.806); }
+  26.25% { transform: translate(calc(19.554vw - 90.446%), -20.687vh) rotate(-10.14deg) scale(0.835); }
+  27.50% { transform: translate(calc(21.015vw - 88.985%), -21.461vh) rotate(-8.39deg) scale(0.863); }
+  28.75% { transform: translate(calc(22.533vw - 87.467%), -22.109vh) rotate(-6.52deg) scale(0.890); }
+  30.00% { transform: translate(calc(24.108vw - 85.892%), -22.606vh) rotate(-4.52deg) scale(0.917); }
+  31.25% { transform: translate(calc(25.737vw - 84.263%), -22.931vh) rotate(-2.43deg) scale(0.942); }
+  32.50% { transform: translate(calc(27.419vw - 82.581%), -23.062vh) rotate(-0.25deg) scale(0.966); }
+  33.75% { transform: translate(calc(29.153vw - 80.847%), -22.977vh) rotate(2.00deg) scale(0.989); }
+  35.00% { transform: translate(calc(30.936vw - 79.064%), -22.659vh) rotate(4.28deg) scale(1.010); }
+  36.25% { transform: translate(calc(32.765vw - 77.235%), -22.094vh) rotate(6.58deg) scale(1.030); }
+  37.50% { transform: translate(calc(34.639vw - 75.361%), -21.272vh) rotate(8.84deg) scale(1.049); }
+  38.75% { transform: translate(calc(36.553vw - 73.447%), -20.188vh) rotate(11.04deg) scale(1.066); }
+  40.00% { transform: translate(calc(38.504vw - 71.496%), -18.844vh) rotate(13.14deg) scale(1.081); }
+  41.25% { transform: translate(calc(40.490vw - 69.510%), -17.248vh) rotate(15.09deg) scale(1.095); }
+  42.50% { transform: translate(calc(42.505vw - 67.495%), -15.413vh) rotate(16.87deg) scale(1.107); }
+  43.75% { transform: translate(calc(44.547vw - 65.453%), -13.362vh) rotate(18.42deg) scale(1.117); }
+  45.00% { transform: translate(calc(46.611vw - 63.389%), -11.120vh) rotate(19.72deg) scale(1.125); }
+  46.25% { transform: translate(calc(48.692vw - 61.308%), -8.723vh) rotate(20.74deg) scale(1.132); }
+  47.50% { transform: translate(calc(50.787vw - 59.213%), -6.208vh) rotate(21.45deg) scale(1.136); }
+  48.75% { transform: translate(calc(52.891vw - 57.109%), -3.619vh) rotate(21.83deg) scale(1.139); }
+  50.00% { transform: translate(calc(55.000vw - 55.000%), -1.000vh) rotate(21.88deg) scale(1.140); }
+  51.25% { transform: translate(calc(57.109vw - 52.891%), 1.601vh) rotate(21.57deg) scale(1.139); }
+  52.50% { transform: translate(calc(59.213vw - 50.787%), 4.138vh) rotate(20.93deg) scale(1.136); }
+  53.75% { transform: translate(calc(61.308vw - 48.692%), 6.565vh) rotate(19.97deg) scale(1.132); }
+  55.00% { transform: translate(calc(63.389vw - 46.611%), 8.840vh) rotate(18.69deg) scale(1.125); }
+  56.25% { transform: translate(calc(65.453vw - 44.547%), 10.926vh) rotate(17.12deg) scale(1.117); }
+  57.50% { transform: translate(calc(67.495vw - 42.505%), 12.789vh) rotate(15.31deg) scale(1.107); }
+  58.75% { transform: translate(calc(69.510vw - 40.490%), 14.403vh) rotate(13.27deg) scale(1.095); }
+  60.00% { transform: translate(calc(71.496vw - 38.504%), 15.749vh) rotate(11.05deg) scale(1.081); }
+  61.25% { transform: translate(calc(73.447vw - 36.553%), 16.813vh) rotate(8.69deg) scale(1.066); }
+  62.50% { transform: translate(calc(75.361vw - 34.639%), 17.589vh) rotate(6.23deg) scale(1.049); }
+  63.75% { transform: translate(calc(77.235vw - 32.765%), 18.079vh) rotate(3.70deg) scale(1.030); }
+  65.00% { transform: translate(calc(79.064vw - 30.936%), 18.288vh) rotate(1.14deg) scale(1.010); }
+  66.25% { transform: translate(calc(80.847vw - 29.153%), 18.229vh) rotate(-1.41deg) scale(0.989); }
+  67.50% { transform: translate(calc(82.581vw - 27.419%), 17.917vh) rotate(-3.91deg) scale(0.966); }
+  68.75% { transform: translate(calc(84.263vw - 25.737%), 17.374vh) rotate(-6.36deg) scale(0.942); }
+  70.00% { transform: translate(calc(85.892vw - 24.108%), 16.622vh) rotate(-8.71deg) scale(0.917); }
+  71.25% { transform: translate(calc(87.467vw - 22.533%), 15.684vh) rotate(-10.96deg) scale(0.890); }
+  72.50% { transform: translate(calc(88.985vw - 21.015%), 14.588vh) rotate(-13.09deg) scale(0.863); }
+  73.75% { transform: translate(calc(90.446vw - 19.554%), 13.358vh) rotate(-15.09deg) scale(0.835); }
+  75.00% { transform: translate(calc(91.850vw - 18.150%), 12.019vh) rotate(-16.95deg) scale(0.806); }
+  76.25% { transform: translate(calc(93.196vw - 16.804%), 10.595vh) rotate(-18.67deg) scale(0.776); }
+  77.50% { transform: translate(calc(94.485vw - 15.515%), 9.108vh) rotate(-20.25deg) scale(0.745); }
+  78.75% { transform: translate(calc(95.717vw - 14.283%), 7.579vh) rotate(-21.69deg) scale(0.715); }
+  80.00% { transform: translate(calc(96.892vw - 13.108%), 6.024vh) rotate(-23.00deg) scale(0.683); }
+  81.25% { transform: translate(calc(98.013vw - 11.987%), 4.460vh) rotate(-24.18deg) scale(0.652); }
+  82.50% { transform: translate(calc(99.081vw - 10.919%), 2.901vh) rotate(-25.25deg) scale(0.621); }
+  83.75% { transform: translate(calc(100.097vw - 9.903%), 1.356vh) rotate(-26.20deg) scale(0.589); }
+  85.00% { transform: translate(calc(101.064vw - 8.936%), -0.165vh) rotate(-27.05deg) scale(0.558); }
+  86.25% { transform: translate(calc(101.985vw - 8.015%), -1.656vh) rotate(-27.80deg) scale(0.527); }
+  87.50% { transform: translate(calc(102.861vw - 7.139%), -3.113vh) rotate(-28.47deg) scale(0.497); }
+  88.75% { transform: translate(calc(103.697vw - 6.303%), -4.534vh) rotate(-29.07deg) scale(0.467); }
+  90.00% { transform: translate(calc(104.496vw - 5.504%), -5.917vh) rotate(-29.59deg) scale(0.438); }
+  91.25% { transform: translate(calc(105.260vw - 4.740%), -7.265vh) rotate(-30.05deg) scale(0.410); }
+  92.50% { transform: translate(calc(105.995vw - 4.005%), -8.578vh) rotate(-30.45deg) scale(0.383); }
+  93.75% { transform: translate(calc(106.703vw - 3.297%), -9.861vh) rotate(-30.81deg) scale(0.358); }
+  95.00% { transform: translate(calc(107.389vw - 2.611%), -11.117vh) rotate(-31.12deg) scale(0.335); }
+  96.25% { transform: translate(calc(108.058vw - 1.942%), -12.353vh) rotate(-31.39deg) scale(0.313); }
+  97.50% { transform: translate(calc(108.713vw - 1.287%), -13.574vh) rotate(-31.63deg) scale(0.295); }
+  98.75% { transform: translate(calc(109.359vw - 0.641%), -14.788vh) rotate(-31.83deg) scale(0.279); }
+  100.00% { transform: translate(calc(110.000vw - 0.000%), -16.000vh) rotate(-32.00deg) scale(0.270); }
 }
 @keyframes bql-christmas-bob { from { transform: translateY(4px); } to { transform: translateY(-5px); } }
-@keyframes bql-banner-wave { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@keyframes bql-banner-wave { from { transform: rotate(-3deg) skewY(-1deg); } to { transform: rotate(3deg) skewY(1deg); } }
 @keyframes bql-christmas-gallop { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
 @keyframes bql-nose-light { from { opacity: .65; } to { opacity: 1; } }
 @media (max-width:600px) { .bql-christmas-flight { top: 36vh; } }
