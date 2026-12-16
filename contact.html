@@ -45,6 +45,7 @@
     <form class="application-form" action="https://formsubmit.co/buffaloquicklube@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New Buffalo Quick Lube Contact Message">
       <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://buffaloquicklube.com/thanks.html">
       <input type="text" name="_honey" style="display:none">
 
       <div class="form-field">
@@ -63,7 +64,7 @@
       </div>
 
       <div class="form-field">
-        <label for="contact_topic">What can we help with?</label>
+        <label for="contact_topic">What can we help with? <span class="required-label" aria-label="required">* Required</span></label>
         <select id="contact_topic" name="Topic" required>
           <option value="">Select one</option>
           <option>Experience</option>
@@ -83,18 +84,22 @@
       </div>
 
       <div class="form-wide">
-        <label for="contact_message">Message</label>
+        <label for="contact_message">Message <span class="required-label" aria-label="required">* Required</span></label>
         <textarea id="contact_message" name="Message" placeholder="Type your message here." required></textarea>
       </div>
 
       <div class="actions"><button class="btn" type="submit">Send Message</button></div>
+      <p style="grid-column:1/-1;margin:0;font-size:.9rem;">If you do not see a confirmation after sending, please <a href="tel:7636826960">call 763-682-6960</a> before submitting again.</p>
+      <p data-submit-status role="status" aria-live="polite" hidden style="grid-column:1/-1;margin:0;"></p>
     </form>
   </div></section>
 </main>
 <footer class="site-footer"><div class="footer-grid"><div><img src="images/logo.png" alt="Buffalo Quick Lube logo"><p>Clean. Honest. Fast.</p></div><div><h3>Hours</h3><p>Monday-Friday: 8:00 AM - 7:00 PM</p><p>Saturday: 8:00 AM - 4:00 PM</p><p>Sunday: Closed</p></div><div><h3>Quick Links</h3><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="coupons.html">Coupons</a></div></div><div class="footer-bottom">Copyright &copy; 2026 Buffalo Quick Lube. All rights reserved.</div></footer>
 <a class="floating-call" href="tel:7636826960">Call Now</a><script src="script.js?v=73"></script>
+<script src="form-submission.js?v=1" defer></script>
 </body>
 </html>
+
 
 
 
