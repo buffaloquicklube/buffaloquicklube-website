@@ -102,3 +102,19 @@
 @keyframes bql-nose-light { from { opacity: .65; } to { opacity: 1; } }
 @media (max-width:600px) { .bql-christmas-flight { top: 36vh; } }
 @media (prefers-reduced-motion:reduce) { .bql-christmas { display: none; } }
+
+/* Registered Santa poses: look toward the viewer, raise his glove, wave, return to the reins. */
+.bql-santa-wave { animation: bql-santa-wave 12s steps(1, end) forwards; }
+@keyframes bql-santa-wave {
+  0% { transform: translateY(0); }
+  24% { transform: translateY(-427px); }
+  27% { transform: translateY(-854px); }
+  29.6% { transform: translateY(-1281px); }
+  32.2% { transform: translateY(-854px); }
+  34.8% { transform: translateY(-1281px); }
+  37.4% { transform: translateY(-854px); }
+  40% { transform: translateY(-1281px); }
+  42.6% { transform: translateY(-854px); }
+  46% { transform: translateY(-427px); }
+  49%, 100% { transform: translateY(0); }
+}

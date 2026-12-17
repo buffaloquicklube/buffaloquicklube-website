@@ -3,7 +3,7 @@
   'use strict';
   var start = Date.parse('2026-12-01T00:00:00-06:00');
   var end = Date.parse('2027-01-01T00:00:00-06:00');
-  var key = 'bql-christmas-2026-seen';
+  var key = 'bql-christmas-2026-seen-wave-v6';
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (Date.now() < start || Date.now() >= end || motion.matches) return;
   // Same tab session across every page; unavailable storage skips the greeting.
@@ -12,9 +12,18 @@
     sessionStorage.setItem(key, '1');
   } catch (_) { return; }
   var pending = 2;
-  ['images/santa-movie-fast-v5.png', 'images/reindeer-trot-fast-v5.png'].forEach(function (src) {
+  var santaSprite = true;
+  var santaAsset = 'images/santa-wave-sprite-v6.webp';
+  [santaAsset, 'images/reindeer-trot-fast-v5.png'].forEach(function (src, index) {
     var asset = new Image();
     asset.onload = function () { if (--pending === 0) play(); };
+    asset.onerror = function () {
+      if (index === 0 && santaSprite) {
+        santaSprite = false;
+        santaAsset = 'images/santa-movie-fast-v5.png';
+        asset.src = santaAsset;
+      }
+    };
     asset.fetchPriority = 'high';
     asset.src = src;
   });
@@ -26,6 +35,7 @@
   overlay.innerHTML = `<div class="bql-christmas-flight">
   <svg viewBox="0 0 1080 260" xmlns="http://www.w3.org/2000/svg" focusable="false">
     <defs>
+      <clipPath id="bql-santa-frame"><rect width="640" height="427"/></clipPath>
       <clipPath id="bql-trot-frame"><rect width="887" height="443.5"/></clipPath>
       <linearGradient id="bql-ribbon-silk" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#d4b1ef"/><stop offset=".15" stop-color="#9658c8"/><stop offset=".43" stop-color="#7137a8"/><stop offset=".72" stop-color="#49205f"/><stop offset="1" stop-color="#9658c8"/></linearGradient>
       <linearGradient id="bql-ribbon-silver"><stop stop-color="#a19aa8"/><stop offset=".45" stop-color="#fff5e9"/><stop offset="1" stop-color="#bab1c8"/></linearGradient>
@@ -43,7 +53,7 @@
         <text x="148" y="135" text-anchor="middle" dominant-baseline="central" fill="#fff5e9" font-family="Georgia,serif" font-size="23" font-weight="bold" letter-spacing=".2">Merry Christmas!</text>
       </g>
       <path d="m267 141 30-7" fill="none" stroke="#c8b9d4" stroke-width="1.5"/>
-      <image class="bql-santa-movie" href="images/santa-movie-fast-v5.png" x="282" y="-8" width="230" height="200" preserveAspectRatio="xMidYMid meet"/>
+      ${santaSprite ? '<g transform="translate(282 15.2734375) scale(.359375)"><g clip-path="url(#bql-santa-frame)"><image class="bql-santa-wave" href="' + santaAsset + '" width="640" height="1708" preserveAspectRatio="none"/></g></g>' : '<image class="bql-santa-movie" href="' + santaAsset + '" x="282" y="-8" width="230" height="200" preserveAspectRatio="xMidYMid meet"/>'}
       <path d="M448 87Q470 100 512 111" fill="none" stroke="#a186b4" stroke-width="2"/>
       <g class="bql-movie-reindeer">
         <g transform="translate(475 -30) scale(.524239)">
