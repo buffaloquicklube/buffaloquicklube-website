@@ -36,10 +36,10 @@
   </div>
 </header>
 <main>
-  <section class="page-hero"><div class="container"><div><p class="eyebrow">Buffalo Quick Lube</p><h1>Thank you!</h1><p>Your submission has been sent to our team. We will follow up using the contact information you provided.</p></div><a class="btn" href="index.html">Return Home</a></div></section>
+  <section class="page-hero"><div class="container"><div><p class="eyebrow">Buffalo Quick Lube</p><h1>Thank you!</h1><p>Your submission has been received. Our team will follow up using the contact information you provided.</p></div><a class="btn" href="index.html">Return Home</a></div></section>
   <section class="section"><div class="container">
     <div class="card">
-      <h2>What happens next?</h2>
+      <h2>What happens next?</h2><p id="submission-reference" hidden></p>
       <p>Our team will review your submission. If you requested an interior detail, please wait for us to confirm your appointment before coming in.</p>
       <p>Have a question or need to reach us sooner? Call <a href="tel:7636826960">763-682-6960</a>.</p>
     </div>
@@ -47,6 +47,9 @@
 </main>
 <footer class="site-footer"><div class="footer-grid"><div><img src="images/logo.png" alt="Buffalo Quick Lube logo"><p>Clean. Honest. Fast.</p></div><div><h3>Hours</h3><p>Monday-Friday: 8:00 AM - 7:00 PM</p><p>Saturday: 8:00 AM - 4:00 PM</p><p>Sunday: Closed</p></div><div><h3>Quick Links</h3><a href="services.html">Services</a><a href="team.html">Team</a><a href="contact.html">Contact</a></div></div><div class="footer-bottom">Copyright &copy; 2026 Buffalo Quick Lube. All rights reserved.</div></footer>
 <a class="floating-call" href="tel:7636826960">Call Now</a><script src="script.js?v=73"></script>
+<script>
+(function(){var ref=new URLSearchParams(window.location.search).get("ref");if(ref&&/^[0-9a-f-]{36}$/i.test(ref)){var el=document.getElementById("submission-reference");el.textContent="Submission reference: "+ref.slice(0,8).toUpperCase();el.hidden=false;}}());
+</script>
 </body>
 </html>
 
